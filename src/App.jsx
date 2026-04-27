@@ -6,6 +6,7 @@ import { mapData } from './data/map';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [selectedFloor, setSelectedFloor] = useState(mapData.floors[0].level);
 
   const sections = [
     { id: 'home', name: '首页' },
@@ -129,7 +130,11 @@ function App() {
             <p className="text-gray-600 mb-6">{mapData.address}</p>
             <div className="mb-6">
               <label className="block text-gray-700 mb-2">选择楼层</label>
-              <select className="w-full p-2 border rounded">
+              <select 
+                className="w-full p-2 border rounded"
+                value={selectedFloor}
+                onChange={(e) => setSelectedFloor(e.target.value)}
+              >
                 {mapData.floors.map((floor, index) => (
                   <option key={index} value={floor.level}>{floor.level}</option>
                 ))}
@@ -137,7 +142,7 @@ function App() {
             </div>
             <div className="relative w-full h-96 border rounded-lg bg-gray-100">
               {/* 简单的地图可视化 */}
-              {mapData.floors[0].areas.map((area) => (
+              {mapData.floors.find(floor => floor.level === selectedFloor)?.areas.map((area) => (
                 <div 
                   key={area.id}
                   className="absolute bg-primary bg-opacity-30 border border-primary rounded flex items-center justify-center"
